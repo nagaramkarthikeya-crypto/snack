@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>GreenBowl – Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --g1:#2ec27e;--g2:#1a9a5c;--g3:#0d6e40;
+  --cream:#fafdf6;--cream2:#f0faf0;
+  --grey:#f4f4f4;--grey2:#e8e8e8;--grey3:#aaa;--dark:#1c2b1e;
+  --orange:#ff7043;--red:#e53935;
+  --shadow:0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.16);
+  --r:18px;--r-sm:12px;
+}
+html,body{height:100%;font-family:'Nunito',sans-serif;background:#1c2b1e;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+/* PHONE */
+.phone{width:390px;height:844px;background:var(--cream);border-radius:46px;box-shadow:0 0 0 2px #2a2a2a,0 40px 80px rgba(0,0,0,.7);position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#111;border-radius:0 0 18px 18px;z-index:9999;}
+.sbar{position:absolute;top:0;left:0;right:0;height:42px;display:flex;align-items:flex-end;padding:0 22px 6px;z-index:9998;pointer-events:none;}
+.sbar-t{font-size:.7rem;font-weight:900;color:#fff;opacity:.9;flex:1;}
+.sbar-ic{display:flex;gap:4px;font-size:.65rem;color:#fff;opacity:.9;}
+
+/* SCREENS */
+.screen{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(50px);transition:opacity .35s ease,transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden;}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0);}
+.screen.exit{transform:translateX(-50px);opacity:0;}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* ======= SPLASH ======= */
+#splash{background:linear-gradient(160deg,var(--dark),#0d6e40 60%,#1a9a5c);align-items:center;justify-content:center;}
+.sp-rings{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.sp-ring{position:absolute;border-radius:50%;border:2px solid rgba(46,194,126,.15);animation:rPulse 3s ease-in-out infinite;}
+.r1{width:260px;height:260px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.r2{width:430px;height:430px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:.6s;}
+.r3{width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:1.2s;}
+@keyframes rPulse{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(1);}50%{opacity:.8;transform:translate(-50%,-50%) scale(1.05);}}
+.sp-content{z-index:1;text-align:center;}
+.sp-ic{font-size:5.5rem;display:block;animation:sBounce 1.2s cubic-bezier(.34,1.56,.64,1) .3s both;}
+@keyframes sBounce{from{opacity:0;transform:scale(0) rotate(-25deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+.sp-name{font-family:'Fredoka One',cursive;font-size:3.2rem;color:#fff;letter-spacing:2px;animation:fUp .8s ease .9s both;}
+.sp-name b{color:var(--g1);}
+.sp-tag{color:rgba(255,255,255,.55);font-size:.9rem;animation:fUp .8s ease 1.1s both;margin-top:.3rem;}
+.sp-dots{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);display:flex;gap:8px;animation:fUp .8s ease 1.3s both;}
+.sp-dot{width:10px;height:10px;border-radius:50%;animation:dPop 1.2s ease infinite;}
+.sp-dot:nth-child(1){background:var(--g1);}
+.sp-dot:nth-child(2){background:var(--orange);animation-delay:.2s;}
+.sp-dot:nth-child(3){background:#ffd600;animation-delay:.4s;}
+@keyframes dPop{0%,80%,100%{transform:scale(1);}40%{transform:scale(1.7);}}
+@keyframes fUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ======= LOGIN ======= */
+#login{background:var(--cream);}
+.auth-hdr{background:linear-gradient(150deg,var(--g2),var(--g3));padding:50px 20px 28px;position:relative;overflow:hidden;}
+.auth-hdr::before{content:'🌿';position:absolute;right:-8px;top:8px;font-size:5rem;opacity:.1;}
+.auth-hdr::after{content:'';position:absolute;bottom:-16px;left:0;right:0;height:32px;background:var(--cream);border-radius:22px 22px 0 0;}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.auth-logo span:first-child{font-size:2.2rem;}
+.auth-logo span:last-child{font-family:'Fredoka One',cursive;font-size:1.8rem;color:#fff;letter-spacing:1px;}
+.auth-hdr h2{color:#fff;font-size:1.4rem;font-weight:900;}
+.auth-hdr p{color:rgba(255,255,255,.6);font-size:.82rem;margin-top:.25rem;}
+
+.auth-body{padding:20px 18px;}
+.auth-title{font-size:1.25rem;font-weight:900;color:var(--dark);margin-bottom:.2rem;}
+.auth-sub{color:var(--grey3);font-size:.82rem;margin-bottom:1.4rem;}
+
+/* Form inputs */
+.inp-grp{position:relative;margin-bottom:.9rem;}
+.inp-grp label{display:block;font-size:.72rem;font-weight:800;color:var(--dark);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.5px;}
+.inp-grp input{width:100%;padding:.85rem 1rem .85rem 2.8rem;border:2px solid var(--grey2);border-radius:var(--r-sm);font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;background:#fff;color:var(--dark);outline:none;transition:border-color .25s,box-shadow .25s;}
+.inp-grp input:focus{border-color:var(--g1);box-shadow:0 0 0 4px rgba(46,194,126,.15);}
+.inp-grp input.error{border-color:var(--red);}
+.inp-grp .ico{position:absolute;left:.85rem;bottom:.9rem;font-size:1rem;}
+.inp-grp .optional-tag{font-size:.62rem;color:var(--grey3);font-weight:600;margin-left:.3rem;}
+.err-msg{font-size:.7rem;color:var(--red);font-weight:700;margin-top:.2rem;display:none;}
+.err-msg.show{display:block;}
+
+/* Buttons */
+.btn-auth{width:100%;padding:.95rem;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;border-radius:var(--r-sm);font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(46,194,126,.35);transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden;margin-top:.3rem;}
+.btn-auth:active{transform:scale(.97);}
+.btn-auth:disabled{opacity:.5;cursor:not-allowed;}
+.switch-link{text-align:center;margin-top:1rem;font-size:.85rem;color:var(--grey3);font-weight:600;}
+.switch-link a{color:var(--g2);font-weight:900;cursor:pointer;text-decoration:none;}
+
+/* ======= REGISTER ======= */
+#register{background:var(--cream);}
+
+/* ======= TOAST ======= */
+.toast{position:absolute;bottom:30px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--dark);color:#fff;padding:.6rem 1.3rem;border-radius:50px;font-size:.8rem;font-weight:800;white-space:nowrap;opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:9000;max-width:300px;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Ripple */
+@keyframes ripA{to{transform:scale(4);opacity:0;}}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.3);transform:scale(0);animation:ripA .55s linear;pointer-events:none;}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="notch"></div>
+  <div class="sbar"><span class="sbar-t" id="clk">9:41</span><div class="sbar-ic"><span>📶</span><span>🔋</span></div></div>
+
+  <!-- =========== SPLASH =========== -->
+  <div class="screen active" id="splash">
+    <div class="sp-rings"><div class="sp-ring r1"></div><div class="sp-ring r2"></div><div class="sp-ring r3"></div></div>
+    <div class="sp-content">
+      <span class="sp-ic">🌿</span>
+      <div class="sp-name">Green<b>Bowl</b></div>
+      <div class="sp-tag">Campus Canteen · Fresh & Fast 🚀</div>
+    </div>
+    <div class="sp-dots"><div class="sp-dot"></div><div class="sp-dot"></div><div class="sp-dot"></div></div>
+  </div>
+
+  <!-- =========== LOGIN =========== -->
+  <div class="screen" id="login">
+    <div class="auth-hdr">
+      <div class="auth-logo"><span>🌿</span><span>GreenBowl</span></div>
+      <h2>Welcome back! 👋</h2>
+      <p>Sign in to your campus canteen account</p>
+    </div>
+    <div class="scroll">
+      <div class="auth-body">
+        <div class="auth-title">Login</div>
+        <div class="auth-sub">Order your favourite meals in seconds</div>
+
+        <div class="inp-grp">
+          <label>📧 Email ID</label>
+          <span class="ico">📧</span>
+          <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email"/>
+          <div class="err-msg" id="loginEmailErr">Please enter a valid email</div>
+        </div>
+
+        <div class="inp-grp">
+          <label>🔒 Password</label>
+          <span class="ico">🔒</span>
+          <input type="password" id="loginPass" placeholder="Enter your password" autocomplete="current-password"/>
+          <div class="err-msg" id="loginPassErr">Password is required</div>
+        </div>
+
+        <button class="btn-auth" onclick="doLogin(this)">Login to GreenBowl 🚀</button>
+
+        <div class="switch-link">Don't have an account? <a onclick="goScreen('register')">Register here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== REGISTER =========== -->
+  <div class="screen" id="register">
+    <div class="auth-hdr">
+      <div class="auth-logo"><span>🌿</span><span>GreenBowl</span></div>
+      <h2>Create Account ✨</h2>
+      <p>Join your campus canteen community</p>
+    </div>
+    <div class="scroll">
+      <div class="auth-body">
+        <div class="auth-title">Register</div>
+        <div class="auth-sub">Fill in your details to get started</div>
+
+        <!-- Full Name -->
+        <div class="inp-grp">
+          <label>👤 Full Name</label>
+          <span class="ico">👤</span>
+          <input type="text" id="regName" placeholder="Your full name" autocomplete="name"/>
+          <div class="err-msg" id="regNameErr">Full name is required</div>
+        </div>
+
+        <!-- Roll No -->
+        <div class="inp-grp">
+          <label>🎓 Roll Number</label>
+          <span class="ico">🎓</span>
+          <input type="text" id="regRoll" placeholder="e.g. 21A01A0512"/>
+          <div class="err-msg" id="regRollErr">Roll number is required</div>
+        </div>
+
+        <!-- Email -->
+        <div class="inp-grp">
+          <label>📧 Email ID</label>
+          <span class="ico">📧</span>
+          <input type="email" id="regEmail" placeholder="your@email.com" autocomplete="email"/>
+          <div class="err-msg" id="regEmailErr">Enter a valid email address</div>
+        </div>
+
+        <!-- Nick Name (optional, unique) -->
+        <div class="inp-grp">
+          <label>😎 Nick Name <span class="optional-tag">(optional · must be unique)</span></label>
+          <span class="ico">😎</span>
+          <input type="text" id="regNick" placeholder="e.g. foodking99" oninput="checkNick(this)"/>
+          <div class="err-msg" id="regNickErr">This nickname is already taken!</div>
+        </div>
+
+        <!-- Phone -->
+        <div class="inp-grp">
+          <label>📱 Phone Number</label>
+          <span class="ico">📱</span>
+          <input type="tel" id="regPhone" placeholder="10-digit mobile number" maxlength="10"/>
+          <div class="err-msg" id="regPhoneErr">Enter a valid 10-digit phone number</div>
+        </div>
+
+        <!-- Password -->
+        <div class="inp-grp">
+          <label>🔒 Create Password</label>
+          <span class="ico">🔒</span>
+          <input type="password" id="regPass" placeholder="Min 6 characters" autocomplete="new-password"/>
+          <div class="err-msg" id="regPassErr">Password must be at least 6 characters</div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="inp-grp">
+          <label>🔁 Confirm Password</label>
+          <span class="ico">🔁</span>
+          <input type="password" id="regPassConf" placeholder="Re-enter your password" autocomplete="new-password"/>
+          <div class="err-msg" id="regPassConfErr">Passwords do not match</div>
+        </div>
+
+        <button class="btn-auth" onclick="doRegister(this)">Create My Account 🌿</button>
+
+        <div class="switch-link">Already have an account? <a onclick="goScreen('login')">Login here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+</div>
+
+<script>
+/* ── Screen transitions ── */
+let curScreen = 'splash';
+function goScreen(id) {
+  const cur = document.getElementById(curScreen);
+  if (cur) { cur.classList.remove('active'); cur.classList.add('exit'); setTimeout(() => cur.classList.remove('exit'), 400); }
+  curScreen = id;
+  setTimeout(() => { const n = document.getElementById(id); n.classList.add('active'); n.classList.remove('exit'); }, 50);
+}
+
+/* ── Splash ── */
+setTimeout(() => {
+  const u = localStorage.getItem('gb_user');
+  goScreen(u ? 'login' : 'register');
+}, 2600);
+
+/* ── Clock ── */
+function tick() { const n = new Date(); const el = document.getElementById('clk'); if (el) el.textContent = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0'); }
+tick(); setInterval(tick, 30000);
+
+/* ── Toast ── */
+let tT;
+function showToast(msg) {
+  const el = document.getElementById('toastEl'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(tT); tT = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+/* ── Validate helpers ── */
+function showErr(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.classList.add('show'); }
+function hideErr(id) { document.getElementById(id).classList.remove('show'); }
+function markErr(inputId) { document.getElementById(inputId).classList.add('error'); }
+function clearErr(inputId) { document.getElementById(inputId).classList.remove('error'); }
+
+/* ── Nick uniqueness check ── */
+function checkNick(input) {
+  const val = input.value.trim().toLowerCase();
+  if (!val) { hideErr('regNickErr'); clearErr('regNick'); return; }
+  const users = JSON.parse(localStorage.getItem('gb_all_users') || '[]');
+  const taken = users.some(u => u.nick && u.nick.toLowerCase() === val);
+  if (taken) { showErr('regNickErr', '❌ This nickname is already taken!'); markErr('regNick'); }
+  else { hideErr('regNickErr'); clearErr('regNick'); }
+}
+
+/* ── REGISTER ── */
+function doRegister(btn) {
+  let valid = true;
+  const name = document.getElementById('regName').value.trim();
+  const roll = document.getElementById('regRoll').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const nick = document.getElementById('regNick').value.trim().toLowerCase();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const conf = document.getElementById('regPassConf').value;
+
+  // Name
+  if (!name) { showErr('regNameErr','Full name is required'); markErr('regName'); valid=false; } else { hideErr('regNameErr'); clearErr('regName'); }
+  // Roll
+  if (!roll) { showErr('regRollErr','Roll number is required'); markErr('regRoll'); valid=false; } else { hideErr('regRollErr'); clearErr('regRoll'); }
+  // Email
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('regEmailErr','Enter a valid email address'); markErr('regEmail'); valid=false; } else { hideErr('regEmailErr'); clearErr('regEmail'); }
+  // Nick (optional but unique)
+  if (nick) {
+    const users = JSON.parse(localStorage.getItem('gb_all_users') || '[]');
+    if (users.some(u => u.nick && u.nick.toLowerCase() === nick)) { showErr('regNickErr','❌ Nickname already taken!'); markErr('regNick'); valid=false; } else { hideErr('regNickErr'); clearErr('regNick'); }
+  }
+  // Phone
+  if (!phone || !/^[6-9]\d{9}$/.test(phone)) { showErr('regPhoneErr','Enter a valid 10-digit phone number'); markErr('regPhone'); valid=false; } else { hideErr('regPhoneErr'); clearErr('regPhone'); }
+  // Pass
+  if (!pass || pass.length < 6) { showErr('regPassErr','Password must be at least 6 characters'); markErr('regPass'); valid=false; } else { hideErr('regPassErr'); clearErr('regPass'); }
+  // Confirm
+  if (pass !== conf) { showErr('regPassConfErr','Passwords do not match'); markErr('regPassConf'); valid=false; } else { hideErr('regPassConfErr'); clearErr('regPassConf'); }
+
+  if (!valid) { showToast('Please fix the errors ⚠️'); return; }
+
+  // Save user
+  const user = { name, roll, email, nick: nick || null, phone, pass, orders:0, spent:0, points:0 };
+  const allUsers = JSON.parse(localStorage.getItem('gb_all_users') || '[]');
+  allUsers.push(user);
+  localStorage.setItem('gb_all_users', JSON.stringify(allUsers));
+  localStorage.setItem('gb_user', JSON.stringify(user));
+
+  btn.textContent = '✅ Account Created!';
+  setTimeout(() => { window.location.href = 'home.html'; }, 700);
+  rippleBtn(btn);
+}
+
+/* ── LOGIN ── */
+function doLogin(btn) {
+  let valid = true;
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('loginEmailErr','Please enter a valid email'); markErr('loginEmail'); valid=false; } else { hideErr('loginEmailErr'); clearErr('loginEmail'); }
+  if (!pass) { showErr('loginPassErr','Password is required'); markErr('loginPass'); valid=false; } else { hideErr('loginPassErr'); clearErr('loginPass'); }
+  if (!valid) return;
+
+  const allUsers = JSON.parse(localStorage.getItem('gb_all_users') || '[]');
+  const user = allUsers.find(u => u.email === email && u.pass === pass);
+
+  if (!user) { showToast('❌ Invalid email or password'); markErr('loginEmail'); markErr('loginPass'); return; }
+
+  localStorage.setItem('gb_user', JSON.stringify(user));
+  btn.textContent = '✅ Logging in...';
+  rippleBtn(btn);
+  setTimeout(() => { window.location.href = 'home.html'; }, 600);
+}
+
+/* ── Ripple ── */
+function rippleBtn(el) {
+  const r = document.createElement('span'); r.className = 'ripple';
+  r.style.cssText = 'width:200px;height:200px;left:-75px;top:-50px;';
+  el.appendChild(r); r.addEventListener('animationend', () => r.remove());
+}
+</script>
+</body>
+</html>

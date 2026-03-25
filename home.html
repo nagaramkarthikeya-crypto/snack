@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>GreenBowl – Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet"/>
+<style>
+/* ==========================================
+   GREENBOWL CANTEEN — HOME APP
+   Theme: Light Green + Grey + Cream
+   ========================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --g1:#2ec27e;--g2:#1a9a5c;--g3:#0d6e40;
+  --cream:#fafdf6;--cream2:#f0faf0;
+  --grey:#f4f4f4;--grey2:#e8e8e8;--grey3:#aaa;--grey4:#555;
+  --dark:#1c2b1e;--white:#fff;
+  --orange:#ff7043;--yellow:#ffd600;--red:#e53935;
+  --shadow:0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.16);
+  --r:18px;--r-sm:10px;--r-xs:6px;
+  --trans:.28s cubic-bezier(.4,0,.2,1);
+}
+html,body{height:100%;font-family:'Nunito',sans-serif;background:#1c2b1e;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+/* ── PHONE SHELL ── */
+.phone{
+  width:390px;height:844px;
+  background:var(--cream);
+  border-radius:46px;
+  box-shadow:0 0 0 2px #2a2a2a,0 40px 80px rgba(0,0,0,.7);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#111;border-radius:0 0 18px 18px;z-index:9999;}
+.sbar{position:absolute;top:0;left:0;right:0;height:42px;display:flex;align-items:flex-end;padding:0 22px 6px;z-index:9998;pointer-events:none;}
+.sbar-t{font-size:.7rem;font-weight:900;color:#fff;opacity:.9;flex:1;}
+.sbar-icons{display:flex;gap:4px;font-size:.65rem;color:#fff;opacity:.9;}
+
+/* ── SCREENS ── */
+.screen{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(50px);transition:opacity .35s ease,transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden;}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0);}
+.screen.exit{transform:translateX(-50px);opacity:0;}
+
+/* ── SCROLLABLE CONTENT ── */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* ==================== BOTTOM NAV ==================== */
+.bnav{
+  height:72px;background:var(--white);
+  border-top:1px solid var(--grey2);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:0 6px 8px;
+  box-shadow:0 -6px 24px rgba(0,0,0,.07);
+  flex-shrink:0;z-index:200;
+}
+.bni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:.35rem .8rem;border-radius:14px;transition:all .22s;position:relative;}
+.bni.on{background:linear-gradient(135deg,#d6f5e8,#b8f0d4);}
+.bni-ic{font-size:1.3rem;transition:transform .22s;}
+.bni.on .bni-ic{transform:translateY(-2px);}
+.bni-lb{font-size:.6rem;font-weight:800;color:var(--grey3);}
+.bni.on .bni-lb{color:var(--g2);}
+.bni-badge{position:absolute;top:4px;right:6px;background:var(--orange);color:#fff;font-size:.55rem;font-weight:900;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+
+/* ==================== HOME SCREEN ==================== */
+#home{background:var(--cream);}
+.home-hdr{
+  background:linear-gradient(150deg,var(--g2),var(--g3));
+  padding:50px 18px 24px;position:relative;overflow:hidden;
+}
+.home-hdr::after{content:'';position:absolute;bottom:-16px;left:0;right:0;height:32px;background:var(--cream);border-radius:24px 24px 0 0;}
+.home-hdr::before{content:'🌿';position:absolute;right:-10px;top:10px;font-size:5rem;opacity:.12;}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.hdr-greet p{color:rgba(255,255,255,.6);font-size:.76rem;font-weight:700;}
+.hdr-greet h2{color:#fff;font-size:1.25rem;font-weight:900;}
+.hdr-greet span{color:var(--yellow);}
+.hdr-icons{display:flex;gap:10px;}
+.hdr-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);border:none;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;transition:background .2s;position:relative;}
+.hdr-btn:active{background:rgba(255,255,255,.3);}
+.hdr-btn .hdr-badge{position:absolute;top:-2px;right:-2px;background:var(--orange);color:#fff;font-size:.5rem;font-weight:900;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.search-box{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:12px;padding:.65rem 1rem;border:1px solid rgba(255,255,255,.25);}
+.search-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;}
+.search-box input::placeholder{color:rgba(255,255,255,.5);}
+
+.h-body{padding:22px 14px 8px;}
+
+/* Promo */
+.promo-banner{
+  background:linear-gradient(135deg,#ff7043,#ff4081);
+  border-radius:var(--r);padding:1.1rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.2rem;position:relative;overflow:hidden;
+  animation:slideRight .5s ease .1s both;
+}
+.promo-banner::before{content:'';position:absolute;top:-20px;right:-20px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.12);}
+.promo-text p{color:rgba(255,255,255,.75);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;}
+.promo-text h3{color:#fff;font-size:1.1rem;font-weight:900;line-height:1.2;}
+.promo-text h3 b{color:var(--yellow);}
+.promo-grab{background:#fff;color:var(--orange);border:none;padding:.38rem .8rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.74rem;cursor:pointer;margin-top:.4rem;display:inline-block;}
+.promo-em{font-size:3rem;animation:floaty 2.5s ease-in-out infinite;}
+
+/* Section */
+.sec{margin-bottom:1.4rem;}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;}
+.sec-hd h3{font-size:1rem;font-weight:900;color:var(--dark);}
+.sec-all{color:var(--g1);font-size:.78rem;font-weight:800;cursor:pointer;}
+
+/* Category chips */
+.cat-row{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.3rem;}
+.cat-row::-webkit-scrollbar{display:none;}
+.cat-chip{display:flex;flex-direction:column;align-items:center;gap:.22rem;background:var(--white);border-radius:12px;padding:.65rem .8rem;min-width:58px;cursor:pointer;border:2px solid transparent;transition:all .22s;box-shadow:var(--shadow);flex-shrink:0;}
+.cat-chip.on{border-color:var(--g1);background:linear-gradient(135deg,#e4f8ed,#d0f5e0);}
+.cat-chip span:first-child{font-size:1.3rem;}
+.cat-chip span:last-child{font-size:.62rem;font-weight:800;color:var(--dark);}
+.cat-chip:active{transform:scale(.92);}
+
+/* Food horizontal scroll */
+.food-row{display:flex;gap:.8rem;overflow-x:auto;padding-bottom:.3rem;}
+.food-row::-webkit-scrollbar{display:none;}
+.fcard{min-width:145px;background:var(--white);border-radius:var(--r);padding:.85rem;cursor:pointer;flex-shrink:0;box-shadow:var(--shadow);transition:transform .22s;position:relative;overflow:hidden;}
+.fcard:active{transform:scale(.95);}
+.fcard-badge{position:absolute;top:8px;right:8px;background:var(--orange);color:#fff;font-size:.56rem;font-weight:900;padding:.15rem .4rem;border-radius:50px;}
+.fcard-em{font-size:2.6rem;display:block;text-align:center;background:var(--cream2);border-radius:10px;padding:.35rem;margin-bottom:.55rem;}
+.fcard h4{font-size:.8rem;font-weight:900;color:var(--dark);margin-bottom:.15rem;}
+.fcard p{font-size:.66rem;color:var(--grey3);}
+.fcard-ft{display:flex;align-items:center;justify-content:space-between;margin-top:.55rem;}
+.fcard-price{font-size:.9rem;font-weight:900;color:var(--g2);}
+.fadd{width:26px;height:26px;border-radius:50%;background:var(--g1);color:#fff;border:none;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(46,194,126,.4);transition:transform .18s,background .18s;}
+.fadd:active{transform:scale(.8);}
+.fav-btn{width:22px;height:22px;border-radius:50%;background:none;border:none;font-size:.9rem;cursor:pointer;transition:transform .2s;display:flex;align-items:center;justify-content:center;}
+.fav-btn.loved{animation:heartPop .4s ease;}
+.fav-btn:active{transform:scale(1.4);}
+
+/* Pop grid */
+.pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.pcard{background:var(--white);border-radius:var(--r);padding:.9rem;cursor:pointer;box-shadow:var(--shadow);transition:transform .22s;position:relative;}
+.pcard:active{transform:scale(.95);}
+.pcard-em{font-size:2.2rem;display:block;margin-bottom:.4rem;}
+.pcard h4{font-size:.8rem;font-weight:900;color:var(--dark);}
+.pcard-row{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem;}
+.pcard-price{font-size:.85rem;font-weight:900;color:var(--g2);}
+.pcard-rat{font-size:.66rem;color:var(--grey3);font-weight:800;}
+
+/* ==================== FAVOURITES SCREEN ==================== */
+#favs{background:var(--cream);}
+.std-hdr{background:linear-gradient(135deg,var(--g2),var(--g3));padding:50px 18px 20px;display:flex;align-items:center;gap:12px;}
+.back-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);border:none;color:#fff;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .18s;}
+.back-btn:active{background:rgba(255,255,255,.3);}
+.std-hdr h2{color:#fff;font-size:1.15rem;font-weight:900;flex:1;}
+.fav-body{padding:18px 14px;}
+.fav-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;gap:.8rem;}
+.fav-empty .big-em{font-size:4rem;animation:floaty 2s ease-in-out infinite;}
+.fav-empty p{color:var(--grey3);font-weight:700;font-size:.9rem;}
+.fav-list{display:flex;flex-direction:column;gap:.8rem;}
+.fav-item{background:var(--white);border-radius:var(--r);padding:1rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--shadow);animation:slideRight .35s ease both;}
+.fav-item-em{font-size:2.5rem;background:var(--cream2);border-radius:10px;padding:.4rem;width:54px;text-align:center;}
+.fav-item-info{flex:1;}
+.fav-item-info h4{font-size:.9rem;font-weight:900;color:var(--dark);}
+.fav-item-info p{font-size:.72rem;color:var(--grey3);}
+.fav-item-price{font-size:1rem;font-weight:900;color:var(--g2);margin-right:.6rem;}
+.fav-remove{background:none;border:none;font-size:1rem;cursor:pointer;transition:transform .18s;}
+.fav-remove:active{transform:scale(1.3);}
+
+/* ==================== CART SCREEN ==================== */
+#cart{background:var(--cream);}
+.cart-body{padding:18px 14px;flex:1;overflow-y:auto;}
+.cart-body::-webkit-scrollbar{display:none;}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:350px;gap:.8rem;}
+.cart-empty .big-em{font-size:4.5rem;animation:floaty 2s ease-in-out infinite;}
+.cart-empty h3{color:var(--dark);font-size:1.1rem;font-weight:900;}
+.cart-empty p{color:var(--grey3);font-size:.85rem;}
+.cart-item{background:var(--white);border-radius:var(--r);padding:1rem;display:flex;align-items:center;gap:.85rem;box-shadow:var(--shadow);margin-bottom:.8rem;animation:slideRight .35s ease both;}
+.ci-em{font-size:2.4rem;background:var(--cream2);border-radius:10px;padding:.35rem;width:52px;text-align:center;}
+.ci-info{flex:1;}
+.ci-info h4{font-size:.88rem;font-weight:900;color:var(--dark);}
+.ci-info p{font-size:.7rem;color:var(--grey3);}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;}
+.ci-price{font-size:.95rem;font-weight:900;color:var(--g2);}
+.qty-row{display:flex;align-items:center;gap:.5rem;}
+.qty-btn{width:26px;height:26px;border-radius:50%;background:var(--cream2);border:1px solid var(--grey2);font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;transition:all .18s;}
+.qty-btn:active{background:var(--g1);color:#fff;transform:scale(.88);}
+.qty-num{font-size:.88rem;font-weight:900;color:var(--dark);min-width:18px;text-align:center;}
+.cart-summary{background:var(--white);border-radius:var(--r);padding:1.1rem;margin-bottom:.8rem;box-shadow:var(--shadow);}
+.sum-row{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.85rem;}
+.sum-row span:first-child{color:var(--grey3);font-weight:600;}
+.sum-row span:last-child{font-weight:800;color:var(--dark);}
+.sum-total{border-top:1px dashed var(--grey2);padding-top:.6rem;margin-top:.3rem;}
+.sum-total span:first-child{font-size:1rem;font-weight:900;color:var(--dark);}
+.sum-total span:last-child{font-size:1.1rem;font-weight:900;color:var(--g2);}
+.pay-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(46,194,126,.4);transition:transform .18s;display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.pay-btn:active{transform:scale(.97);}
+
+/* ==================== PAYMENT SCREEN ==================== */
+#payment{background:var(--cream);}
+.pay-body{padding:18px 14px;}
+.pay-order-sum{background:linear-gradient(135deg,var(--g2),var(--g3));border-radius:var(--r);padding:1.1rem;margin-bottom:1rem;color:#fff;}
+.pay-order-sum h3{font-size:1rem;font-weight:900;margin-bottom:.6rem;}
+.pay-order-items{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem;}
+.pay-item-tag{background:rgba(255,255,255,.2);border-radius:50px;padding:.2rem .6rem;font-size:.7rem;font-weight:800;}
+.pay-total-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.2);padding-top:.6rem;}
+.pay-total-row span{font-size:.82rem;opacity:.75;}
+.pay-total-row strong{font-size:1.3rem;font-weight:900;}
+.pay-methods{background:var(--white);border-radius:var(--r);padding:1rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+.pay-methods h3{font-size:.9rem;font-weight:900;color:var(--dark);margin-bottom:.8rem;}
+.pm-opt{display:flex;align-items:center;gap:.8rem;padding:.8rem;border-radius:12px;border:2px solid var(--grey2);margin-bottom:.6rem;cursor:pointer;transition:all .22s;}
+.pm-opt.selected{border-color:var(--g1);background:var(--cream2);}
+.pm-opt:last-child{margin-bottom:0;}
+.pm-ic{font-size:1.4rem;width:38px;text-align:center;}
+.pm-info{flex:1;}
+.pm-info strong{font-size:.85rem;font-weight:900;color:var(--dark);display:block;}
+.pm-info small{font-size:.68rem;color:var(--grey3);}
+.pm-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--grey2);transition:all .22s;display:flex;align-items:center;justify-content:center;}
+.pm-opt.selected .pm-check{background:var(--g1);border-color:var(--g1);color:#fff;font-size:.7rem;}
+.confirm-pay-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(46,194,126,.4);transition:transform .18s;}
+.confirm-pay-btn:active{transform:scale(.97);}
+
+/* ==================== ORDER STATUS SCREEN ==================== */
+#orderstatus{background:var(--cream);}
+.os-body{padding:18px 14px;display:flex;flex-direction:column;align-items:center;}
+
+/* Status animation stages */
+.os-anim{width:180px;height:180px;display:flex;align-items:center;justify-content:center;margin:20px auto;position:relative;}
+.os-ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--cream2);animation:osRing 2s ease-in-out infinite;}
+.os-ring2{animation-delay:.4s;border-color:var(--grey2);}
+.os-emoji{font-size:5rem;position:relative;z-index:1;}
+.os-stage-waiting .os-emoji{animation:waitBounce 1s ease-in-out infinite;}
+.os-stage-preparing .os-emoji{animation:chefCook 0.6s ease-in-out infinite alternate;}
+.os-stage-ready .os-emoji{animation:readyPop .5s cubic-bezier(.34,1.56,.64,1);}
+.os-stage-collect .os-emoji{animation:floaty 1s ease-in-out infinite;}
+
+@keyframes osRing{0%,100%{transform:scale(1);opacity:.5;}50%{transform:scale(1.08);opacity:1;}}
+@keyframes waitBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes chefCook{from{transform:rotate(-8deg) scale(1);}to{transform:rotate(8deg) scale(1.08);}}
+@keyframes readyPop{0%{transform:scale(0) rotate(-20deg);}100%{transform:scale(1) rotate(0);}}
+
+.os-title{font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--dark);text-align:center;margin-bottom:.4rem;}
+.os-msg{font-size:.88rem;color:var(--grey3);text-align:center;max-width:260px;font-weight:600;line-height:1.5;}
+.os-timer{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:16px;padding:1rem 1.5rem;margin:1rem 0;text-align:center;width:100%;box-shadow:0 6px 18px rgba(46,194,126,.3);}
+.os-timer p{font-size:.75rem;opacity:.75;font-weight:700;}
+.os-timer h2{font-size:2rem;font-weight:900;}
+.os-timer small{font-size:.72rem;opacity:.7;}
+.os-progress{width:100%;background:var(--grey2);border-radius:50px;height:8px;margin:1rem 0;overflow:hidden;}
+.os-progress-fill{height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:50px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+.os-steps{display:flex;justify-content:space-between;width:100%;margin-bottom:1rem;position:relative;}
+.os-steps::before{content:'';position:absolute;top:17px;left:8%;right:8%;height:2px;background:var(--grey2);}
+.os-step{display:flex;flex-direction:column;align-items:center;gap:.3rem;z-index:1;}
+.os-step-ic{width:36px;height:36px;border-radius:50%;background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:.85rem;border:2px solid var(--grey2);transition:all .5s ease;}
+.os-step-ic.done{background:var(--g1);border-color:var(--g1);box-shadow:0 3px 10px rgba(46,194,126,.4);}
+.os-step-ic.cur{background:#fff;border-color:var(--orange);color:var(--orange);animation:stepPulse 1.2s ease-in-out infinite;}
+.os-step-lb{font-size:.58rem;font-weight:900;color:var(--grey3);text-align:center;max-width:52px;}
+.os-step-lb.done{color:var(--g2);}
+.os-step-lb.cur{color:var(--orange);}
+@keyframes stepPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,112,67,.3);}50%{box-shadow:0 0 0 6px rgba(255,112,67,.1);}}
+
+/* Collect confirmation */
+.collect-modal{background:var(--white);border-radius:var(--r);padding:1.2rem;box-shadow:var(--shadow-lg);margin-bottom:1rem;width:100%;animation:slideUp .4s cubic-bezier(.34,1.56,.64,1);}
+.collect-modal h3{font-size:1rem;font-weight:900;color:var(--dark);margin-bottom:.4rem;}
+.collect-modal p{font-size:.82rem;color:var(--grey3);margin-bottom:.8rem;}
+.collect-btns{display:flex;gap:.6rem;}
+.btn-yes{flex:1;padding:.75rem;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;font-size:.9rem;transition:transform .18s;}
+.btn-yes:active{transform:scale(.95);}
+.btn-no{flex:1;padding:.75rem;background:var(--grey);color:var(--dark);border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;font-size:.9rem;transition:transform .18s;}
+.btn-no:active{transform:scale(.95);}
+
+/* Scanner */
+.scanner-box{width:100%;aspect-ratio:1;background:#000;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:1rem;position:relative;overflow:hidden;}
+.scanner-corner{position:absolute;width:30px;height:30px;border-color:var(--g1);border-style:solid;}
+.sc-tl{top:16px;left:16px;border-width:3px 0 0 3px;}
+.sc-tr{top:16px;right:16px;border-width:3px 3px 0 0;}
+.sc-bl{bottom:16px;left:16px;border-width:0 0 3px 3px;}
+.sc-br{bottom:16px;right:16px;border-width:0 3px 3px 0;}
+.scanner-line{position:absolute;left:16px;right:16px;height:2px;background:var(--g1);box-shadow:0 0 8px var(--g1);animation:scanLine 2s ease-in-out infinite;}
+@keyframes scanLine{0%,100%{top:20%;}50%{top:75%;}}
+.scanner-em{font-size:3rem;color:var(--g1);z-index:1;}
+.scanner-txt{color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;margin-top:.5rem;z-index:1;}
+
+/* Success animation */
+.success-anim{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1rem;animation:fadeIn .5s ease;}
+.success-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;font-size:3rem;box-shadow:0 8px 30px rgba(46,194,126,.5);animation:successPop .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes successPop{from{transform:scale(0) rotate(-30deg);}to{transform:scale(1) rotate(0);}}
+.success-anim h2{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--dark);}
+.success-anim p{color:var(--grey3);font-size:.88rem;text-align:center;max-width:220px;}
+
+/* ==================== PROFILE SCREEN ==================== */
+#profile{background:var(--cream);}
+.prof-hdr{background:linear-gradient(135deg,var(--g2),var(--g3));padding:50px 18px 24px;position:relative;overflow:hidden;}
+.prof-hdr::before{content:'🌿';position:absolute;right:-5px;top:10px;font-size:5rem;opacity:.1;}
+.prof-edit-btn{position:absolute;top:50px;right:18px;background:rgba(255,255,255,.2);border:none;border-radius:50%;width:36px;height:36px;color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .18s;}
+.prof-edit-btn:active{background:rgba(255,255,255,.35);}
+.prof-av-wrap{display:flex;align-items:center;gap:14px;margin-top:8px;}
+.prof-av{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--yellow));display:flex;align-items:center;justify-content:center;font-size:1.9rem;border:3px solid rgba(255,255,255,.35);box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.prof-info h3{color:#fff;font-size:1.15rem;font-weight:900;}
+.prof-info .nick{color:var(--yellow);font-size:.82rem;font-weight:700;}
+.prof-info .roll{color:rgba(255,255,255,.6);font-size:.74rem;font-weight:600;}
+.prof-badge{display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:50px;padding:.2rem .7rem;font-size:.68rem;font-weight:800;margin-top:.35rem;}
+.prof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;padding:18px 14px 0;}
+.ps-box{background:var(--white);border-radius:14px;padding:.9rem;text-align:center;box-shadow:var(--shadow);}
+.ps-box b{display:block;font-size:1.25rem;font-weight:900;color:var(--dark);}
+.ps-box small{font-size:.62rem;color:var(--grey3);font-weight:700;}
+.prof-body{padding:14px 14px;}
+.prof-menu{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:.8rem;}
+.pm-row{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;border-bottom:1px solid var(--grey);cursor:pointer;transition:background .18s;}
+.pm-row:last-child{border-bottom:none;}
+.pm-row:active{background:var(--cream2);}
+.pm-ico{width:34px;height:34px;border-radius:10px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.pm-row .label{flex:1;font-size:.88rem;font-weight:800;color:var(--dark);}
+.pm-row .arr{color:var(--grey2);font-size:.9rem;}
+.del-acc-btn{width:100%;padding:.9rem;background:#fff1f0;color:var(--red);border:1.5px solid #ffcdd2;border-radius:14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer;transition:all .2s;}
+.del-acc-btn:active{background:#ffcdd2;}
+
+/* ==================== TOAST ==================== */
+.toast{position:absolute;bottom:84px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--dark);color:#fff;padding:.6rem 1.3rem;border-radius:50px;font-size:.8rem;font-weight:800;white-space:nowrap;opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:9000;max-width:280px;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Cart fly animation */
+.fly-em{position:absolute;font-size:1.8rem;z-index:9999;pointer-events:none;animation:flyToCart .6s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes flyToCart{0%{transform:scale(1) translate(0,0);opacity:1;}100%{transform:scale(.2) translate(80px,-300px);opacity:0;}}
+
+/* ==================== UTILITIES ==================== */
+@keyframes slideRight{from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes heartPop{0%{transform:scale(1);}50%{transform:scale(1.6);}100%{transform:scale(1);}}
+@keyframes ripA{to{transform:scale(4);opacity:0;}}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:ripA .55s linear;pointer-events:none;}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="notch"></div>
+  <div class="sbar"><span class="sbar-t" id="clk">9:41</span><div class="sbar-icons"><span>📶</span><span>🔋</span></div></div>
+
+  <!-- ============================================================
+       HOME SCREEN
+  ============================================================ -->
+  <div class="screen active" id="home">
+    <div class="home-hdr">
+      <div class="hdr-row">
+        <div class="hdr-greet">
+          <p id="timeGreet">Good morning 👋</p>
+          <h2 id="userGreet">Hey, <span id="nickDisplay">Foodie!</span></h2>
+        </div>
+        <div class="hdr-icons">
+          <button class="hdr-btn" onclick="go('favs')" title="Favourites">❤️</button>
+          <button class="hdr-btn" id="cartNavBtn" onclick="go('cart')" title="Cart">🛒<span class="hdr-badge" id="cartBadge" style="display:none">0</span></button>
+        </div>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search rolls, momos, fries…" id="searchInput" oninput="doSearch(this.value)"/>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <div class="h-body" id="homeBody">
+        <!-- Promo banner -->
+        <div class="promo-banner">
+          <div class="promo-text">
+            <p>🔥 Limited Time</p>
+            <h3>30% OFF<br/>All <b>Thalis</b></h3>
+            <button class="promo-grab" onclick="showToast('Offer applied! 🎉')">Grab Deal</button>
+          </div>
+          <span class="promo-em">🍛</span>
+        </div>
+
+        <!-- Categories -->
+        <div class="sec">
+          <div class="sec-hd"><h3>Categories</h3><span class="sec-all">See all</span></div>
+          <div class="cat-row" id="catRow">
+            <div class="cat-chip on" data-cat="all" onclick="filterCat(this)"><span>🍽️</span><span>All</span></div>
+            <div class="cat-chip" data-cat="rolls" onclick="filterCat(this)"><span>🌯</span><span>Rolls</span></div>
+            <div class="cat-chip" data-cat="momos" onclick="filterCat(this)"><span>🥟</span><span>Momos</span></div>
+            <div class="cat-chip" data-cat="fries" onclick="filterCat(this)"><span>🍟</span><span>Fries</span></div>
+            <div class="cat-chip" data-cat="pizza" onclick="filterCat(this)"><span>🍕</span><span>Pizza</span></div>
+            <div class="cat-chip" data-cat="drinks" onclick="filterCat(this)"><span>🧋</span><span>Mojitos</span></div>
+            <div class="cat-chip" data-cat="nonveg" onclick="filterCat(this)"><span>🍗</span><span>Non-Veg</span></div>
+          </div>
+        </div>
+
+        <!-- Featured -->
+        <div class="sec">
+          <div class="sec-hd"><h3>🔥 Featured</h3><span class="sec-all" onclick="filterCat(document.querySelector('.cat-chip'))">See all</span></div>
+          <div class="food-row" id="featuredRow"></div>
+        </div>
+
+        <!-- Popular -->
+        <div class="sec">
+          <div class="sec-hd"><h3>⭐ Popular</h3><span class="sec-all">See all</span></div>
+          <div class="pop-grid" id="popGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bnav">
+      <div class="bni on" id="bni-home" onclick="go('home')"><span class="bni-ic">🏠</span><span class="bni-lb">Home</span></div>
+      <div class="bni" id="bni-favs" onclick="go('favs')"><span class="bni-ic">❤️</span><span class="bni-lb">Favs</span></div>
+      <div class="bni" id="bni-cart" onclick="go('cart')"><span class="bni-ic">🛒</span><span class="bni-badge" id="cartNavBadge" style="display:none">0</span><span class="bni-lb">Cart</span></div>
+      <div class="bni" id="bni-prof" onclick="go('profile')"><span class="bni-ic">👤</span><span class="bni-lb">Profile</span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FAVOURITES SCREEN
+  ============================================================ -->
+  <div class="screen" id="favs">
+    <div class="std-hdr">
+      <button class="back-btn" onclick="go('home')">←</button>
+      <h2>My Favourites ❤️</h2>
+    </div>
+    <div class="scroll">
+      <div class="fav-body" id="favBody">
+        <div class="fav-empty" id="favEmpty">
+          <span class="big-em">💔</span>
+          <p>No favourites yet!</p>
+          <p style="font-size:.78rem;color:var(--grey3)">Tap ❤️ on any item to save it</p>
+        </div>
+        <div class="fav-list" id="favList"></div>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="bni" onclick="go('home')"><span class="bni-ic">🏠</span><span class="bni-lb">Home</span></div>
+      <div class="bni on"><span class="bni-ic">❤️</span><span class="bni-lb">Favs</span></div>
+      <div class="bni" onclick="go('cart')"><span class="bni-ic">🛒</span><span class="bni-lb">Cart</span></div>
+      <div class="bni" onclick="go('profile')"><span class="bni-ic">👤</span><span class="bni-lb">Profile</span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CART SCREEN
+  ============================================================ -->
+  <div class="screen" id="cart">
+    <div class="std-hdr">
+      <button class="back-btn" onclick="go('home')">←</button>
+      <h2>Your Cart 🛒</h2>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <span class="big-em">🛒</span>
+        <h3>Cart is empty!</h3>
+        <p>Add some delicious items from the menu</p>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartSummary" style="display:none">
+        <div class="cart-summary">
+          <div class="sum-row"><span>Items Total</span><span id="sumItems">₹0</span></div>
+          <div class="sum-row"><span>Taxes (5%)</span><span id="sumTax">₹0</span></div>
+          <div class="sum-row sum-total"><span>Total</span><span id="sumTotal">₹0</span></div>
+        </div>
+        <button class="pay-btn" onclick="go('payment')">💳 Proceed to Pay</button>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="bni" onclick="go('home')"><span class="bni-ic">🏠</span><span class="bni-lb">Home</span></div>
+      <div class="bni" onclick="go('favs')"><span class="bni-ic">❤️</span><span class="bni-lb">Favs</span></div>
+      <div class="bni on"><span class="bni-ic">🛒</span><span class="bni-lb">Cart</span></div>
+      <div class="bni" onclick="go('profile')"><span class="bni-ic">👤</span><span class="bni-lb">Profile</span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAYMENT SCREEN
+  ============================================================ -->
+  <div class="screen" id="payment">
+    <div class="std-hdr">
+      <button class="back-btn" onclick="go('cart')">←</button>
+      <h2>Payment 💳</h2>
+    </div>
+    <div class="scroll">
+      <div class="pay-body">
+        <div class="pay-order-sum">
+          <h3>Order Summary</h3>
+          <div class="pay-order-items" id="payOrderItems"></div>
+          <div class="pay-total-row"><span>Total Amount</span><strong id="payTotal">₹0</strong></div>
+        </div>
+        <div class="pay-methods">
+          <h3>Choose Payment Method</h3>
+          <div class="pm-opt selected" onclick="selectPay(this)">
+            <span class="pm-ic">💵</span>
+            <div class="pm-info"><strong>Pay at Counter</strong><small>Pay cash when picking up</small></div>
+            <div class="pm-check">✓</div>
+          </div>
+          <div class="pm-opt" onclick="selectPay(this)">
+            <span class="pm-ic">📱</span>
+            <div class="pm-info"><strong>UPI / QR Pay</strong><small>Google Pay, PhonePe, Paytm</small></div>
+            <div class="pm-check"></div>
+          </div>
+          <div class="pm-opt" onclick="selectPay(this)">
+            <span class="pm-ic">🏦</span>
+            <div class="pm-info"><strong>Canteen Wallet</strong><small>Balance: ₹250</small></div>
+            <div class="pm-check"></div>
+          </div>
+        </div>
+        <button class="confirm-pay-btn" onclick="placeOrder()">✅ Confirm Order & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ORDER STATUS SCREEN
+  ============================================================ -->
+  <div class="screen" id="orderstatus">
+    <div class="std-hdr" style="background:linear-gradient(135deg,var(--g2),var(--g3))">
+      <button class="back-btn" onclick="go('home')">🏠</button>
+      <h2>Order Status</h2>
+    </div>
+    <div class="scroll">
+      <div class="os-body" id="osBody">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PROFILE SCREEN
+  ============================================================ -->
+  <div class="screen" id="profile">
+    <div class="prof-hdr">
+      <button class="prof-edit-btn" onclick="showToast('Edit profile coming soon! ✏️')">✏️</button>
+      <div class="prof-av-wrap">
+        <div class="prof-av" id="profAv">👤</div>
+        <div class="prof-info">
+          <h3 id="profName">Guest User</h3>
+          <div class="nick" id="profNick"></div>
+          <div class="roll" id="profRoll"></div>
+          <span class="prof-badge">🌿 GreenBowl Member</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="prof-stats">
+        <div class="ps-box"><b id="profOrders">0</b><small>Orders</small></div>
+        <div class="ps-box"><b id="profSpent">₹0</b><small>Spent</small></div>
+        <div class="ps-box"><b id="profPoints">0</b><small>Points</small></div>
+      </div>
+      <div class="prof-body">
+        <div class="prof-menu">
+          <div class="pm-row" onclick="go('favs')"><div class="pm-ico">❤️</div><span class="label">My Favourites</span><span class="arr">›</span></div>
+          <div class="pm-row" onclick="go('cart')"><div class="pm-ico">🛒</div><span class="label">Current Cart</span><span class="arr">›</span></div>
+          <div class="pm-row" onclick="showToast('Order history coming soon!')"><div class="pm-ico">📋</div><span class="label">Order History</span><span class="arr">›</span></div>
+          <div class="pm-row" onclick="showToast('Notifications coming soon!')"><div class="pm-ico">🔔</div><span class="label">Notifications</span><span class="arr">›</span></div>
+        </div>
+        <div class="prof-menu">
+          <div class="pm-row" onclick="confirmDeleteAccount()"><div class="pm-ico" style="background:#fff1f0">🗑️</div><span class="label" style="color:var(--red)">Delete Account</span><span class="arr">›</span></div>
+          <div class="pm-row" onclick="logout()"><div class="pm-ico">🚪</div><span class="label">Logout</span><span class="arr">›</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="bni" onclick="go('home')"><span class="bni-ic">🏠</span><span class="bni-lb">Home</span></div>
+      <div class="bni" onclick="go('favs')"><span class="bni-ic">❤️</span><span class="bni-lb">Favs</span></div>
+      <div class="bni" onclick="go('cart')"><span class="bni-ic">🛒</span><span class="bni-lb">Cart</span></div>
+      <div class="bni on"><span class="bni-ic">👤</span><span class="bni-lb">Profile</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
